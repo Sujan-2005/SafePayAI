@@ -2,7 +2,9 @@ import { doc, getDoc, setDoc, updateDoc, serverTimestamp } from "firebase/firest
 import { db } from "../components/logic/firebase";
 import mappedTransactions from "../components/logic/mapped_transactions.json";
 
-export const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:5000";
+export const API_URL = (
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:5000"
+).replace(/\/+$/, "");
 
 export const DEFAULT_BALANCE = 25000;
 export const DEFAULT_DAILY_LIMIT = 50000;
